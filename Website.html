@@ -5,575 +5,532 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parking Management System</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #0f172a;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
             min-height: 100vh;
             padding: 20px;
         }
-
         .container {
-            max-width: 1200px;
+            background: #f8fafc;
+            border-radius: 22px;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
             margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 1280px;
             overflow: hidden;
         }
-
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
+            background: linear-gradient(135deg, #0f766e, #0f172a 72%);
+            color: #f8fafc;
+            padding: 28px;
         }
-
-        .header h1 {
-            font-size: 32px;
-            margin-bottom: 10px;
+        .header h1 { font-size: 32px; margin-bottom: 8px; }
+        .header p { color: rgba(248, 250, 252, 0.88); max-width: 860px; }
+        .meta, .tabs, .stats, .device-stats, .controls, .grid, .data-grid { display: grid; gap: 14px; }
+        .meta { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-top: 16px; }
+        .badge, .card, .panel, .lot, .list-item, .image-card {
+            background: #ffffff;
+            border: 1px solid #dbe4ee;
+            border-radius: 16px;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
         }
-
-        .tabs {
-            display: flex;
-            border-bottom: 2px solid #e0e0e0;
-            background: #f5f5f5;
-        }
-
-        .tab-btn {
-            flex: 1;
-            padding: 15px 20px;
-            border: none;
-            background: none;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            color: #666;
-            transition: all 0.3s ease;
-            border-bottom: 3px solid transparent;
-        }
-
-        .tab-btn:hover {
-            background: #efefef;
-        }
-
-        .tab-btn.active {
-            color: #667eea;
-            border-bottom-color: #667eea;
-            background: white;
-        }
-
-        .tab-content {
-            display: none;
-            padding: 40px;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-
-        /* Tab 1 - Parking Lot Styles */
-        .parking-container {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .parking-lot {
-            background: #f9f9f9;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            padding: 20px;
-        }
-
-        .lot-title {
-            font-size: 24px;
-            font-weight: bold;
-            color: #333;
-            margin-bottom: 20px;
-            text-align: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .spaces-grid {
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            gap: 10px;
-        }
-
-        .parking-space {
-            aspect-ratio: 1;
-            border: 2px solid #333;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 12px;
-            transition: all 0.3s ease;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-        }
-
-        .parking-space.available {
-            background: #4caf50;
-            color: white;
-            cursor: not-allowed;
-        }
-
-        .parking-space.occupied {
-            background: #f44336;
-            color: white;
-            cursor: pointer;
-        }
-
-        .parking-space.occupied:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .status-bar {
-            display: flex;
-            justify-content: space-around;
-            margin-top: 30px;
-            padding: 20px;
-            background: #f5f5f5;
-            border-radius: 10px;
-        }
-
-        .status-item {
-            text-align: center;
-        }
-
-        .status-color {
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-            border-radius: 4px;
-            margin-right: 8px;
-            vertical-align: middle;
-        }
-
-        .status-color.available {
-            background: #4caf50;
-        }
-
-        .status-color.occupied {
-            background: #f44336;
-        }
-
-        /* Tab 2 & 3 Placeholder */
-        .placeholder {
-            text-align: center;
-            padding: 60px 20px;
-            color: #999;
-        }
-
-        .placeholder h2 {
-            font-size: 28px;
-            margin-bottom: 10px;
-            color: #667eea;
-        }
-
-        .connection-status {
-            padding: 10px 20px;
-            margin: 10px;
-            border-radius: 5px;
-            font-weight: bold;
-        }
-
-        .connection-status.connected {
-            background: #4caf50;
-            color: white;
-        }
-
-        .connection-status.disconnected {
-            background: #ff9800;
-            color: white;
-        }
-
-        /* Modal Styles */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            animation: fadeIn 0.3s ease;
-        }
-
-        .modal-content {
-            background-color: white;
-            margin: 10% auto;
-            padding: 30px;
-            border-radius: 15px;
-            width: 400px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            animation: slideIn 0.3s ease;
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateY(-50px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        .modal-header {
-            font-size: 24px;
-            font-weight: bold;
-            color: #667eea;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 10px;
-        }
-
-        .modal-item {
-            margin: 15px 0;
-            font-size: 15px;
-        }
-
-        .modal-label {
-            color: #666;
-            font-weight: 600;
-        }
-
-        .modal-value {
-            color: #333;
-            margin-top: 5px;
-            padding: 8px;
-            background: #f5f5f5;
-            border-radius: 5px;
-            word-break: break-all;
-        }
-
-        .close-btn {
-            float: right;
-            font-size: 28px;
-            font-weight: bold;
-            color: #667eea;
-            cursor: pointer;
-            transition: color 0.3s ease;
-        }
-
-        .close-btn:hover {
-            color: #f44336;
-        }
-
-        /* OP Terminal styles - add below */
-        .video-window {
-            width: 100%;
-            max-width: 800px;
-            aspect-ratio: 1 / 1;
-            background: #000;
-            border: 2px solid #333;
-            margin: 20px auto 0;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #999;
-            font-size: 16px;
-        }
-
-        .terminal-controls {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            margin: 16px auto 40px;
-        }
-
-        .jetson-btn {
-            padding: 12px 20px;
-            border-radius: 8px;
-            border: none;
-            cursor: pointer;
+        .badge {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.15);
+            color: #f8fafc;
+            font-size: 14px;
             font-weight: 700;
-            background: #667eea;
-            color: #fff;
-            box-shadow: 0 6px 18px rgba(102,126,234,0.25);
-            transition: transform 0.12s ease;
+            padding: 10px 12px;
         }
-
-        .jetson-btn:active { transform: translateY(1px); }
-
-        .jetson-btn.stop {
-            background: #f44336;
-            box-shadow: 0 6px 18px rgba(244,67,54,0.25);
+        .tabs {
+            background: #dbe4ee;
+            gap: 6px;
+            grid-template-columns: repeat(3, 1fr);
+            padding: 8px;
+        }
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            color: #475569;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 800;
+            padding: 14px;
+        }
+        .tab-btn.active { background: #ffffff; color: #0f766e; }
+        .tab-content { display: none; padding: 24px; }
+        .tab-content.active { display: block; }
+        .stats { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 20px; }
+        .card, .panel { padding: 18px; }
+        .label { color: #64748b; font-size: 12px; font-weight: 800; text-transform: uppercase; }
+        .value { font-size: 30px; font-weight: 800; margin-top: 10px; }
+        .grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+        .lot { background: linear-gradient(180deg, #f8fafc, #eef2ff); padding: 18px; }
+        .lot h3 { font-size: 21px; margin-bottom: 14px; }
+        .spaces { display: grid; gap: 10px; grid-template-columns: repeat(5, 1fr); }
+        .space {
+            aspect-ratio: 1;
+            border: 2px solid rgba(15, 23, 42, 0.15);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 800;
+        }
+        .space.available { background: #dcfce7; color: #166534; }
+        .space.occupied { background: #fee2e2; color: #991b1b; }
+        .operator { display: grid; gap: 20px; grid-template-columns: 340px minmax(0, 1fr); }
+        .device-stats { grid-template-columns: repeat(2, 1fr); margin-top: 16px; }
+        .mini { background: #f8fafc; border-radius: 12px; padding: 12px; }
+        .controls { grid-template-columns: repeat(3, 1fr); margin-top: 16px; }
+        .btn {
+            border: none;
+            border-radius: 12px;
+            color: #ffffff;
+            cursor: pointer;
+            font-weight: 800;
+            padding: 14px 10px;
+        }
+        .btn.start { background: #15803d; }
+        .btn.stop { background: #b91c1c; }
+        .btn.capture { background: #0f766e; }
+        .btn:disabled { cursor: not-allowed; opacity: 0.55; }
+        .status-box { background: #f8fafc; border-radius: 12px; color: #475569; margin-top: 14px; min-height: 54px; padding: 12px; }
+        .video {
+            background: linear-gradient(180deg, #020617, #0f172a);
+            border-radius: 20px;
+            color: #e2e8f0;
+            min-height: 480px;
+            overflow: hidden;
+        }
+        .video-head { display: flex; justify-content: space-between; padding: 16px 18px; }
+        .video-body { align-items: center; display: flex; justify-content: center; min-height: 400px; padding: 16px; }
+        .stream { background: #000; border-radius: 14px; max-width: 100%; width: 100%; }
+        .placeholder { color: rgba(226, 232, 240, 0.78); font-size: 18px; font-weight: 700; max-width: 420px; text-align: center; }
+        .hidden { display: none !important; }
+        .data-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+        pre {
+            background: #0f172a;
+            border-radius: 14px;
+            color: #e2e8f0;
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 13px;
+            max-height: 320px;
+            overflow: auto;
+            padding: 16px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .list, .images { display: grid; gap: 12px; }
+        .list-item { padding: 14px; }
+        .list-item strong { display: block; margin-bottom: 6px; }
+        .images { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+        .image-card img { display: block; height: 150px; object-fit: cover; width: 100%; }
+        .image-card div { padding: 12px; }
+        .select {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+            width: 100%;
+        }
+        .modal {
+            align-items: center;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            inset: 0;
+            justify-content: center;
+            padding: 20px;
+            position: fixed;
+        }
+        .modal-content { background: #ffffff; border-radius: 18px; max-width: 420px; padding: 22px; width: 100%; }
+        .modal-head { display: flex; justify-content: space-between; margin-bottom: 14px; }
+        .close { background: transparent; border: none; cursor: pointer; font-size: 26px; }
+        .row { margin-bottom: 10px; }
+        .row .v { background: #f8fafc; border-radius: 10px; margin-top: 4px; padding: 10px 12px; word-break: break-word; }
+        @media (max-width: 980px) {
+            .operator, .data-grid { grid-template-columns: 1fr; }
+            .controls { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 720px) {
+            body { padding: 10px; }
+            .tab-content { padding: 18px; }
+            .spaces { grid-template-columns: repeat(4, 1fr); }
+            .device-stats { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
-            <h1>🅿️ Parking Management System</h1>
-            <p>Real-time Parking Lot Monitor</p>
-            <div id="connectionStatus" class="connection-status disconnected">Connecting to backend...</div>
+            <h1>Parking Management System</h1>
+            <p>Website and backend side for cross-network Jetson communication. The browser talks only to this backend, while the Jetson uploads state, images, and frames and polls for commands.</p>
+            <div class="meta">
+                <div id="backendStatus" class="badge">Backend: connecting</div>
+                <div id="deviceBadge" class="badge">Device: waiting</div>
+                <div id="timeBadge" class="badge">Server time: -</div>
+            </div>
         </div>
 
         <div class="tabs">
             <button class="tab-btn active" onclick="openTab(event, 'tab1')">Dash</button>
-            <button class="tab-btn" onclick="openTab(event, 'tab2')">OP Terminal</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab2')">Operator</button>
             <button class="tab-btn" onclick="openTab(event, 'tab3')">Data</button>
         </div>
 
-        <!-- Tab 1: Parking Lots -->
         <div id="tab1" class="tab-content active">
-            <div class="parking-container" id="parkingContainer"></div>
-            <div class="status-bar">
-                <div class="status-item">
-                    <span class="status-color available"></span>
-                    <strong>Available: <span id="availableCount">0</span></strong>
-                </div>
-                <div class="status-item">
-                    <span class="status-color occupied"></span>
-                    <strong>Occupied: <span id="occupiedCount">0</span></strong>
-                </div>
-                <div class="status-item">
-                    <strong>Total: <span id="totalCount">40</span></strong>
-                </div>
+            <div class="stats">
+                <div class="card"><div class="label">Total Spaces</div><div id="totalCount" class="value">0</div></div>
+                <div class="card"><div class="label">Occupied</div><div id="occupiedCount" class="value">0</div></div>
+                <div class="card"><div class="label">Available</div><div id="availableCount" class="value">0</div></div>
+                <div class="card"><div class="label">Devices</div><div id="deviceCount" class="value">0</div></div>
             </div>
+            <div id="parkingContainer" class="grid"></div>
         </div>
 
-        <!-- Tab 2: OP Terminal -->
         <div id="tab2" class="tab-content">
-            <div class="placeholder">
-                <h2>OP Terminal</h2>
-
-                <!-- blank square window where live feed will appear later -->
-                <div id="videoWindow" class="video-window">
-                    Live feed will appear here
+            <div class="operator">
+                <div class="panel">
+                    <div class="label">Selected Device</div>
+                    <select id="deviceSelect" class="select"></select>
+                    <div class="device-stats">
+                        <div class="mini"><div class="label">Status</div><div id="deviceStatus" class="value" style="font-size:20px;">Waiting</div></div>
+                        <div class="mini"><div class="label">Last Seen</div><div id="deviceSeen" class="value" style="font-size:18px;">-</div></div>
+                        <div class="mini"><div class="label">Camera</div><div id="deviceCamera" class="value" style="font-size:20px;">Unknown</div></div>
+                        <div class="mini"><div class="label">Pending</div><div id="devicePending" class="value" style="font-size:20px;">0</div></div>
+                    </div>
+                    <div class="controls">
+                        <button id="startBtn" class="btn start">Start Camera</button>
+                        <button id="stopBtn" class="btn stop">Stop Camera</button>
+                        <button id="captureBtn" class="btn capture">Capture Image</button>
+                    </div>
+                    <div id="commandStatus" class="status-box">No command sent yet.</div>
                 </div>
 
-                <!-- controls for starting/stopping Jetson (wired later) -->
-                <div class="terminal-controls">
-                    <button id="startJetsonBtn" class="jetson-btn">Start Jetson</button>
-                    <button id="stopJetsonBtn" class="jetson-btn stop">Stop Jetson</button>
+                <div class="video">
+                    <div class="video-head">
+                        <strong>Live Camera Feed</strong>
+                        <span id="streamHint">Waiting for uploaded frames</span>
+                    </div>
+                    <div class="video-body">
+                        <div id="videoPlaceholder" class="placeholder">No live frame has reached the backend yet. Once the Jetson uploads JPEG frames, the website will show the backend-relayed feed here.</div>
+                        <img id="liveStream" class="stream hidden" alt="Live stream">
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Tab 3: Settings -->
         <div id="tab3" class="tab-content">
-            <div class="placeholder">
-                <h2>⚙️ Settings</h2>
-                <p>Coming soon...</p>
-            </div>
-        </div>
-
-        <!-- Modal for vehicle info -->
-        <div id="vehicleModal" class="modal">
-            <div class="modal-content">
-                <span class="close-btn" onclick="closeModal()">&times;</span>
-                <div class="modal-header">📍 Parking Space <span id="spaceIdDisplay"></span></div>
-                
-                <div class="modal-item">
-                    <div class="modal-label">🚗 License Plate</div>
-                    <div class="modal-value" id="licensePlateDisplay">-</div>
+            <div class="data-grid">
+                <div class="panel">
+                    <div class="label" style="margin-bottom:10px;">Latest Telemetry</div>
+                    <pre id="telemetryJson">{}</pre>
+                    <div class="label" style="margin:18px 0 10px;">Recent Commands</div>
+                    <div id="commandsList" class="list"></div>
                 </div>
-                
-                <div class="modal-item">
-                    <div class="modal-label">📌 Latitude</div>
-                    <div class="modal-value" id="latitudeDisplay">-</div>
-                </div>
-                
-                <div class="modal-item">
-                    <div class="modal-label">📌 Longitude</div>
-                    <div class="modal-value" id="longitudeDisplay">-</div>
-                </div>
-                
-                <div class="modal-item">
-                    <div class="modal-label">⏰ Parked Time</div>
-                    <div class="modal-value" id="timeDisplay">-</div>
+                <div class="panel">
+                    <div class="label" style="margin-bottom:10px;">Recent Images</div>
+                    <div id="recentImages" class="images"></div>
                 </div>
             </div>
         </div>
     </div>
 
+    <div id="vehicleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-head">
+                <h3>Parking Space <span id="spaceIdDisplay"></span></h3>
+                <button class="close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="row"><div class="label">License Plate</div><div id="licensePlateDisplay" class="v">-</div></div>
+            <div class="row"><div class="label">Latitude</div><div id="latitudeDisplay" class="v">-</div></div>
+            <div class="row"><div class="label">Longitude</div><div id="longitudeDisplay" class="v">-</div></div>
+            <div class="row"><div class="label">Parked Time</div><div id="timeDisplay" class="v">-</div></div>
+            <div class="row"><div class="label">Source Device</div><div id="deviceIdDisplay" class="v">-</div></div>
+        </div>
+    </div>
+
     <script>
-        const lots = {
-            'A': { name: 'Lot A', spaces: 10 },
-            'B': { name: 'Lot B', spaces: 10 }
+        const API_BASE = "/api";
+        let appState = { parking_spaces: {}, devices: [], recent_commands: [], summary: {}, default_device_id: null, server_time: null };
+        let isBackendConnected = false;
+        let selectedDeviceId = null;
+        let eventSource = null;
+        let refreshTimer = null;
+        let currentStreamUrl = null;
+
+        const esc = value => String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\"", "&quot;").replaceAll("'", "&#39;");
+        const timeText = value => {
+            if (!value) return "-";
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
         };
 
-        let parkingStatus = {};
-        const API_URL = 'http://localhost:5000/api';
-        let isBackendConnected = false;
+        async function fetchJson(url, options = {}) {
+            const response = await fetch(url, options);
+            if (response.status === 204) return null;
+            const type = response.headers.get("content-type") || "";
+            const body = type.includes("application/json") ? await response.json() : await response.text();
+            if (!response.ok) throw new Error(typeof body === "string" ? body : body.error || body.message || response.statusText);
+            return body;
+        }
 
-        async function initializeParkingLots() {
-            const container = document.getElementById('parkingContainer');
-            container.innerHTML = '';
+        function getDevice() {
+            return appState.devices.find(device => device.device_id === selectedDeviceId) || null;
+        }
 
-            try {
-                const response = await fetch(`${API_URL}/parking-spaces`);
-                const spaces = await response.json();
-                parkingStatus = spaces;
-                isBackendConnected = true;
-                updateConnectionStatus();
+        function chooseDevice() {
+            const ids = appState.devices.map(device => device.device_id);
+            if (selectedDeviceId && ids.includes(selectedDeviceId)) return;
+            if (appState.default_device_id && ids.includes(appState.default_device_id)) {
+                selectedDeviceId = appState.default_device_id;
+                return;
+            }
+            selectedDeviceId = ids[0] || null;
+        }
 
-                Object.keys(lots).forEach(lotLetter => {
-                    const lot = lots[lotLetter];
-                    const lotDiv = document.createElement('div');
-                    lotDiv.className = 'parking-lot';
+        function renderHeader() {
+            document.getElementById("backendStatus").textContent = isBackendConnected ? "Backend: connected" : "Backend: unavailable";
+            document.getElementById("deviceBadge").textContent = `Device: ${selectedDeviceId || "waiting"}`;
+            document.getElementById("timeBadge").textContent = `Server time: ${timeText(appState.server_time)}`;
+        }
 
-                    let lotHTML = `<div class="lot-title">${lot.name}</div>`;
-                    lotHTML += '<div class="spaces-grid">';
+        function renderSummary() {
+            document.getElementById("totalCount").textContent = appState.summary.total_spaces || 0;
+            document.getElementById("occupiedCount").textContent = appState.summary.occupied_spaces || 0;
+            document.getElementById("availableCount").textContent = appState.summary.available_spaces || 0;
+            document.getElementById("deviceCount").textContent = appState.devices.length;
+        }
 
-                    for (let i = 1; i <= lot.spaces; i++) {
-                        const spaceId = `${lotLetter}${i}`;
-                        const spaceData = spaces[spaceId];
-                        
-                        if (spaceData) {
-                            const statusClass = spaceData.occupied ? 'occupied' : 'available';
-                            const isClickable = spaceData.occupied ? `onclick="showVehicleInfo('${spaceId}')"` : '';
-                            
-                            lotHTML += `<button class="parking-space ${statusClass}" 
-                                id="${spaceId}" 
-                                ${isClickable}
-                                title="${spaceId}">
-                                ${spaceId}
-                            </button>`;
-                        }
-                    }
+        function renderParking() {
+            const container = document.getElementById("parkingContainer");
+            container.innerHTML = "";
+            const entries = Object.entries(appState.parking_spaces || {}).sort(([a], [b]) => a.localeCompare(b));
+            if (!entries.length) {
+                container.innerHTML = '<div class="panel">No parking spaces loaded yet.</div>';
+                return;
+            }
 
-                    lotHTML += '</div>';
-                    lotDiv.innerHTML = lotHTML;
-                    container.appendChild(lotDiv);
+            const lots = {};
+            entries.forEach(([spaceId, data]) => {
+                const lotId = spaceId.charAt(0);
+                lots[lotId] = lots[lotId] || [];
+                lots[lotId].push([spaceId, data]);
+            });
+
+            Object.entries(lots).forEach(([lotId, spaces]) => {
+                const lot = document.createElement("div");
+                lot.className = "lot";
+                const title = document.createElement("h3");
+                title.textContent = `Lot ${lotId}`;
+                lot.appendChild(title);
+                const grid = document.createElement("div");
+                grid.className = "spaces";
+                spaces.forEach(([spaceId, data]) => {
+                    const button = document.createElement("button");
+                    button.className = `space ${data.occupied ? "occupied" : "available"}`;
+                    button.type = "button";
+                    button.textContent = spaceId;
+                    button.addEventListener("click", () => {
+                        if (data.occupied) showVehicleInfo(spaceId);
+                    });
+                    grid.appendChild(button);
                 });
+                lot.appendChild(grid);
+                container.appendChild(lot);
+            });
+        }
 
-                updateStatus();
-            } catch (error) {
-                console.error('Error loading parking spaces:', error);
-                isBackendConnected = false;
-                updateConnectionStatus();
-                initializeOfflineMode();
+        function renderDevicePanel() {
+            const select = document.getElementById("deviceSelect");
+            select.innerHTML = "";
+            if (!appState.devices.length) {
+                select.disabled = true;
+                select.innerHTML = '<option value="">No devices yet</option>';
+                selectedDeviceId = null;
+            } else {
+                chooseDevice();
+                select.disabled = false;
+                appState.devices.forEach(device => {
+                    const option = document.createElement("option");
+                    option.value = device.device_id;
+                    option.textContent = `${device.name} (${device.device_id})`;
+                    select.appendChild(option);
+                });
+                select.value = selectedDeviceId;
+            }
+
+            const device = getDevice();
+            document.getElementById("deviceStatus").textContent = device ? (device.is_online ? "Online" : "Waiting") : "Waiting";
+            document.getElementById("deviceSeen").textContent = device ? timeText(device.last_seen_at) : "-";
+            document.getElementById("deviceCamera").textContent = device ? (device.camera_on ? "On" : "Off") : "Unknown";
+            document.getElementById("devicePending").textContent = device ? device.pending_command_count : "0";
+
+            document.querySelectorAll(".btn").forEach(button => {
+                button.disabled = !device;
+            });
+
+            const streamHint = document.getElementById("streamHint");
+            const placeholder = document.getElementById("videoPlaceholder");
+            const image = document.getElementById("liveStream");
+            if (device && device.latest_frame_available) {
+                const nextUrl = `${device.stream_url}?ts=${Date.now()}`;
+                if (currentStreamUrl !== nextUrl) {
+                    image.src = nextUrl;
+                    currentStreamUrl = nextUrl;
+                }
+                streamHint.textContent = `Backend relay active for ${device.device_id}`;
+                image.classList.remove("hidden");
+                placeholder.classList.add("hidden");
+            } else {
+                streamHint.textContent = "Waiting for uploaded frames";
+                image.classList.add("hidden");
+                image.removeAttribute("src");
+                placeholder.classList.remove("hidden");
+                currentStreamUrl = null;
             }
         }
 
-        function initializeOfflineMode() {
-            const container = document.getElementById('parkingContainer');
-            container.innerHTML = '';
+        function renderData() {
+            const device = getDevice();
+            document.getElementById("telemetryJson").textContent = JSON.stringify(device ? (device.last_telemetry || {}) : {}, null, 2);
 
-            Object.keys(lots).forEach(lotLetter => {
-                const lot = lots[lotLetter];
-                const lotDiv = document.createElement('div');
-                lotDiv.className = 'parking-lot';
+            const commands = document.getElementById("commandsList");
+            commands.innerHTML = "";
+            if (!appState.recent_commands.length) {
+                commands.innerHTML = '<div class="list-item">No commands have been queued yet.</div>';
+            } else {
+                appState.recent_commands.forEach(command => {
+                    const item = document.createElement("div");
+                    item.className = "list-item";
+                    item.innerHTML = `
+                        <strong>${esc(command.command)} #${esc(command.id)}</strong>
+                        <div>Status: ${esc(command.status)}</div>
+                        <div>Device: ${esc(command.device_id)}</div>
+                        <div>Created: ${esc(timeText(command.created_at))}</div>
+                        <div>Result: ${esc(JSON.stringify(command.result || {}))}</div>
+                    `;
+                    commands.appendChild(item);
+                });
+            }
 
-                let lotHTML = `<div class="lot-title">${lot.name}</div>`;
-                lotHTML += '<div class="spaces-grid">';
+            const images = document.getElementById("recentImages");
+            images.innerHTML = "";
+            const recentImages = device ? (device.recent_images || []) : [];
+            if (!recentImages.length) {
+                images.innerHTML = '<div class="list-item">No images uploaded for the selected device yet.</div>';
+            } else {
+                recentImages.forEach(image => {
+                    const card = document.createElement("div");
+                    card.className = "image-card";
+                    card.innerHTML = `
+                        <img src="${esc(image.url)}?ts=${Date.now()}" alt="Uploaded image">
+                        <div>
+                            <strong>${esc(image.metadata?.license_plate || image.original_filename || image.filename)}</strong>
+                            <div>${esc(timeText(image.created_at))}</div>
+                        </div>
+                    `;
+                    images.appendChild(card);
+                });
+            }
+        }
 
-                for (let i = 1; i <= lot.spaces; i++) {
-                    const spaceId = `${lotLetter}${i}`;
-                    const isOccupied = Math.random() > 0.6;
-                    parkingStatus[spaceId] = { occupied: isOccupied };
+        function renderAll() {
+            chooseDevice();
+            renderHeader();
+            renderSummary();
+            renderParking();
+            renderDevicePanel();
+            renderData();
+        }
 
-                    const statusClass = isOccupied ? 'occupied' : 'available';
-                    lotHTML += `<button class="parking-space ${statusClass}" 
-                        id="${spaceId}" 
-                        title="${spaceId}">
-                        ${spaceId}
-                    </button>`;
-                }
+        async function loadState() {
+            try {
+                appState = await fetchJson(`${API_BASE}/system/state`);
+                isBackendConnected = true;
+            } catch (error) {
+                isBackendConnected = false;
+                document.getElementById("commandStatus").textContent = `Backend error: ${error.message}`;
+            }
+            renderAll();
+        }
 
-                lotHTML += '</div>';
-                lotDiv.innerHTML = lotHTML;
-                container.appendChild(lotDiv);
-            });
+        function scheduleRefresh(delay = 200) {
+            clearTimeout(refreshTimer);
+            refreshTimer = setTimeout(loadState, delay);
+        }
 
-            updateStatus();
+        function connectEvents() {
+            if (eventSource) eventSource.close();
+            eventSource = new EventSource(`${API_BASE}/events`);
+            eventSource.addEventListener("state.changed", () => scheduleRefresh(120));
+            eventSource.onerror = () => {
+                isBackendConnected = false;
+                renderHeader();
+            };
+        }
+
+        async function sendCommand(command) {
+            if (!selectedDeviceId) {
+                document.getElementById("commandStatus").textContent = "Select a device before sending a command.";
+                return;
+            }
+
+            document.getElementById("commandStatus").textContent = `Sending ${command} to ${selectedDeviceId}...`;
+            try {
+                const result = await fetchJson(`${API_BASE}/devices/${selectedDeviceId}/commands`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        command,
+                        payload: { requested_at: new Date().toISOString(), source: "website" }
+                    })
+                });
+                document.getElementById("commandStatus").textContent = `Queued ${result.command.command} as command #${result.command.id}.`;
+                scheduleRefresh(100);
+            } catch (error) {
+                document.getElementById("commandStatus").textContent = `Command failed: ${error.message}`;
+            }
         }
 
         function showVehicleInfo(spaceId) {
-            const spaceData = parkingStatus[spaceId];
-            if (spaceData && spaceData.occupied) {
-                const vehicleData = spaceData.vehicle_data;
-                if (vehicleData) {
-                    const time = new Date(vehicleData.time).toLocaleString();
-                    
-                    document.getElementById('spaceIdDisplay').textContent = spaceId;
-                    document.getElementById('licensePlateDisplay').textContent = vehicleData.license_plate;
-                    document.getElementById('latitudeDisplay').textContent = vehicleData.latitude.toFixed(6);
-                    document.getElementById('longitudeDisplay').textContent = vehicleData.longitude.toFixed(6);
-                    document.getElementById('timeDisplay').textContent = time;
-                    
-                    document.getElementById('vehicleModal').style.display = 'block';
-                }
-            }
+            const vehicle = appState.parking_spaces[spaceId]?.vehicle_data;
+            if (!vehicle) return;
+            document.getElementById("spaceIdDisplay").textContent = spaceId;
+            document.getElementById("licensePlateDisplay").textContent = vehicle.license_plate || "-";
+            document.getElementById("latitudeDisplay").textContent = vehicle.latitude ?? "-";
+            document.getElementById("longitudeDisplay").textContent = vehicle.longitude ?? "-";
+            document.getElementById("timeDisplay").textContent = timeText(vehicle.time);
+            document.getElementById("deviceIdDisplay").textContent = vehicle.device_id || "-";
+            document.getElementById("vehicleModal").style.display = "flex";
         }
 
         function closeModal() {
-            document.getElementById('vehicleModal').style.display = 'none';
+            document.getElementById("vehicleModal").style.display = "none";
         }
 
-        // Close modal when clicking outside of it
-        window.onclick = function(event) {
-            const modal = document.getElementById('vehicleModal');
-            if (event.target == modal) {
-                modal.style.display = 'none';
-            }
+        function openTab(event, tabName) {
+            document.querySelectorAll(".tab-content").forEach(tab => tab.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(button => button.classList.remove("active"));
+            document.getElementById(tabName).classList.add("active");
+            event.currentTarget.classList.add("active");
         }
 
-        function updateStatus() {
-            const occupied = Object.values(parkingStatus).filter(v => v.occupied).length;
-            const available = Object.values(parkingStatus).filter(v => !v.occupied).length;
+        document.getElementById("deviceSelect").addEventListener("change", event => {
+            selectedDeviceId = event.target.value || null;
+            renderAll();
+        });
+        document.getElementById("startBtn").addEventListener("click", () => sendCommand("camera_on"));
+        document.getElementById("stopBtn").addEventListener("click", () => sendCommand("camera_off"));
+        document.getElementById("captureBtn").addEventListener("click", () => sendCommand("capture_image"));
+        window.addEventListener("click", event => {
+            if (event.target === document.getElementById("vehicleModal")) closeModal();
+        });
 
-            document.getElementById('occupiedCount').textContent = occupied;
-            document.getElementById('availableCount').textContent = available;
-        }
-
-        function updateConnectionStatus() {
-            const statusElement = document.getElementById('connectionStatus');
-            if (isBackendConnected) {
-                statusElement.textContent = '✓ Connected to Backend';
-                statusElement.className = 'connection-status connected';
-            } else {
-                statusElement.textContent = '⚠ Offline Mode (Backend Unavailable)';
-                statusElement.className = 'connection-status disconnected';
-            }
-        }
-
-        function openTab(evt, tabName) {
-            const tabContents = document.querySelectorAll('.tab-content');
-            tabContents.forEach(tab => tab.classList.remove('active'));
-
-            const tabBtns = document.querySelectorAll('.tab-btn');
-            tabBtns.forEach(btn => btn.classList.remove('active'));
-
-            document.getElementById(tabName).classList.add('active');
-            evt.currentTarget.classList.add('active');
-        }
-
-        // Refresh parking data every 60 seconds (1 minute)
-        setInterval(initializeParkingLots, 60000);
-
-        // Initialize on page load
-        initializeParkingLots();
+        setInterval(loadState, 15000);
+        loadState();
+        connectEvents();
     </script>
 </body>
 </html>
